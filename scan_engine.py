@@ -1,4 +1,4 @@
-import logging
+import logging, time
 from rules import Rule
 from pathlib import Path
 from models import Finding, ScanResult
@@ -19,7 +19,7 @@ class ScanEngine():
         return False
 
     def progress_bar(self) -> None:
-        print("Progress Loading")
+        time.sleep(0.25)
 
     def scan_file(self, target_directory_path: Path, resolved_files: list[Path], callback: Callable | None = None) -> ScanResult:
         scanned_counter: int = 0
@@ -53,4 +53,5 @@ class ScanEngine():
                 skipped_counter += 1
             if callback is not None:
                 callback()
+                self.progress_bar()
         return ScanResult(target_directory_path, current_date_time, scanned_counter, skipped_counter, collection_of_findings)

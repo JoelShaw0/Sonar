@@ -25,8 +25,8 @@ class FileDiscovery():
                 dirs.clear()
                 continue
             for file in files:
-                if output_file_dest is not None and Path.resolve(root / file) == full_output_file_dest:
-                    logging.info(f"Removing {file} from search files. It is the output file for the JSON/CSV report.")
+                if output_file_dest is not None and Path.resolve(root / file).parent == full_output_file_dest.parent:
+                    logging.info(f"Skipping {full_output_file_dest.parent} from search files. It is the output file for the JSON/CSV report.")
                     continue
                 split_file = os.path.splitext(file)
                 if len(split_file) == 2 and (split_file[1].lower() in self.allowed_file_extentions) or (split_file[0].lower() in self.allowed_file_extentions):
