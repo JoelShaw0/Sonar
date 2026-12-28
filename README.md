@@ -5,7 +5,13 @@
 - [Usage & Examples](#usage--examples)
 
 ## Introduction
-...
+The Sonar CLI Vulnerability Scanner is a modular, object-oriented Python CLI tool that scans project directories for insecure plaintext protocols and hard-coded credentials across configuration, environment, and log files. The project was built solely in python and exhibits the following features:
+- Polymorphic Rule Engine & Automatic Sanitization: Evaluates files line by line against extensible rule classes covering plaintext protocols (HTTP, FTP, Telnet) and hardcoded credentials (API keys, generic secrets, and Bearer tokens) across Low, Medium, and High severity tiers. Uses regular expressions detect sensitive values and replace them with [SANITIZED] text at detection time so sensative secrets are not flowed down to the reports or logs.
+- Efficient File Discovery: Walks target directories top-down to collect supported file types (.env, .yml, .yaml, .json, .conf, .config, .log) while removing ignored folders (.git, .venv, venv, __pycache__) and excluding its own report path to avoid self-scanning.
+- Resilient Scan Engine: Reads the opening bytes of each file for binary format, preforms file related error handling, and invokes an progress callback to support the progress bar reported by the CLI.
+- Swappable JSON & CSV Reporters: Uses an abstract base reporter and factory pattern to serialize findings into either a structured JSON report or CSV export.
+- Comprehensive Diagnostics: Parses target, format, and output flags via argparse, renders a rich progress bar to show scan progress and results summary table, diagnostic logs are timestamped and placed into a dedicated logs/ directory. Additionally exit codes are used to indicate the results after program completion (2 - error handling exit, 1 - high findings were found, 0 - no high findings were found).
+
 ## Prerequisites
 You will need to install the following on your machine to get the project up and running:
 - Python v3.9.0 or higher
