@@ -32,7 +32,7 @@ cd Sonar
 3. Run sonar_cli.py
 
 ```py
-python sonar_cli.py  -(flags)
+python sonar_cli.py -t [target_dir] -f [json|csv] -o [output_file]
 ```
 ## Usage & Examples
 ``` python sonar_cli.py -[flags] [args]```
